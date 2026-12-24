@@ -1,0 +1,1281 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090D1B">
+<title>Umunsi w'Umugisha | Dad's Birthday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090D1B;
+    --purple: #8B5CF6;
+    --blue: #3B82F6;
+    --pink: #EC4899;
+    --text: #F8FAFC;
+    --muted: #A1AEC9;
+    --border: rgba(167,139,250,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 10%, #28164b, transparent 40%),
+        radial-gradient(ellipse at 90% 90%, #102e5b, transparent 40%),
+        var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #A78BFA;
+    border-radius: 50%;
+    opacity: .5;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); opacity: .2; }
+    50% { transform: translateY(-60px); opacity: .9; }
+}
+
+.app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #C4B5FD;
+}
+
+.logo span {
+    color: white;
+}
+
+.top-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.music-control {
+    border: 1px solid var(--border);
+    color: #D8CCFF;
+    background: rgba(255,255,255,.05);
+    border-radius: 50px;
+    padding: 10px 15px;
+    font-size: 12px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+.screen {
+    width: 100%;
+    max-width: 760px;
+    animation: appear .6s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 36px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 100px rgba(0,0,0,.35);
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #A78BFA;
+    margin-bottom: 25px;
+}
+
+.icon-main {
+    font-size: 75px;
+    margin-bottom: 22px;
+    filter: drop-shadow(0 0 25px #8B5CF6);
+    animation: bounce 3s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px,6vw,53px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    background: linear-gradient(100deg,#fff,#C4B5FD,#60A5FA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(23px,4vw,34px);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto 28px;
+}
+
+.gradient-text {
+    color: #C4B5FD;
+    font-weight: 800;
+}
+
+.primary-btn {
+    border: none;
+    padding: 16px 27px;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#7C3AED,#2563EB);
+    box-shadow: 0 8px 35px rgba(124,58,237,.35);
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(124,58,237,.5);
+}
+
+.primary-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.05);
+    color: white;
+    padding: 14px 23px;
+    border-radius: 12px;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.progress-area {
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    background: rgba(255,255,255,.09);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg,#8B5CF6,#3B82F6);
+    transition: width .4s;
+}
+
+.question-number {
+    color: #A78BFA;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.question-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.question-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.answer-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 18px;
+    resize: vertical;
+    border-radius: 14px;
+    border: 1px solid rgba(167,139,250,.25);
+    background: rgba(8,12,28,.75);
+    color: white;
+    outline: none;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: .3s;
+    margin-bottom: 20px;
+}
+
+.answer-input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 20px rgba(139,92,246,.17);
+}
+
+.answer-input::placeholder {
+    color: #67738E;
+}
+
+.error {
+    color: #FDA4AF;
+    font-size: 12px;
+    margin-bottom: 15px;
+    min-height: 16px;
+}
+
+.status {
+    font-size: 13px;
+    color: #A1AEC9;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.status.success {
+    color: #6EE7B7;
+}
+
+.status.failure {
+    color: #FDA4AF;
+}
+
+.cake-scene {
+    position: relative;
+    width: 220px;
+    height: 190px;
+    margin: 20px auto 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 20px;
+    width: 190px;
+    height: 90px;
+    border-radius: 15px 15px 25px 25px;
+    background: linear-gradient(135deg,#F9A8D4,#A78BFA);
+    box-shadow: 0 15px 40px rgba(236,72,153,.25);
+}
+
+.cake-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 28px;
+    border-radius: 15px;
+    background: #FCE7F3;
+}
+
+.cake-body::after {
+    content: "🍓  ✨  🍓";
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 38px;
+    font-size: 20px;
+}
+
+.candle-row {
+    position: absolute;
+    top: 15px;
+    z-index: 2;
+    display: flex;
+    gap: 20px;
+}
+
+.candle {
+    width: 9px;
+    height: 48px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(45deg,#fff 0 5px,#A78BFA 5px 10px);
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 23px;
+    left: -3px;
+    top: -24px;
+    border-radius: 50%;
+    background: linear-gradient(#FFF7AE,#F97316);
+    box-shadow: 0 0 20px #FBBF24;
+    animation: flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: scale(1.1) rotate(5deg); }
+}
+
+.flame.blown {
+    display: none;
+}
+
+.celebration-message {
+    color: #D7DFF2;
+    line-height: 2;
+    font-size: 15px;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.wish-display {
+    margin: 25px auto;
+    padding: 18px;
+    border-radius: 15px;
+    background: rgba(139,92,246,.11);
+    border: 1px solid var(--border);
+    color: #E9D5FF;
+    line-height: 1.7;
+    max-width: 500px;
+    overflow-wrap: anywhere;
+}
+
+.signature {
+    margin-top: 30px;
+    color: #C4B5FD;
+    font-weight: 800;
+    line-height: 1.9;
+}
+
+#confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+}
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: #687694;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer strong {
+    color: #A78BFA;
+}
+
+@media(max-width:600px) {
+    .topbar { padding: 17px; }
+    .top-label { display: none; }
+    main { padding: 25px 13px; }
+    .card { padding: 38px 20px; border-radius: 22px; }
+    .icon-main { font-size: 60px; }
+    .btn-row { flex-direction: column; }
+    .btn-row button, .primary-btn { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+
+<header class="topbar">
+    <div class="logo">BRB<span>inc.</span></div>
+    <div class="top-label">A SPECIAL DAY · 2026</div>
+    <button class="music-control" id="musicButton"
+            onclick="toggleMusic()">♫ Umuziki: OFF</button>
+</header>
+
+<main>
+
+<!-- WELCOME SCREEN -->
+
+<section class="screen" id="welcomeScreen">
+<div class="card">
+
+    <div class="eyebrow">✦ UMUNSI UDASANZWE ✦</div>
+
+    <div class="icon-main">🎂</div>
+
+    <h1>UMUNSI W'UMUGISHA</h1>
+
+    <p class="description">
+        Ejo ni bwo isi yakiriye impano idasanzwe,
+        <span class="gradient-text">wowe Papa!</span>
+        <br><br>
+        Umunsi wawe w'amavuko ni umunsi wo kwishimira
+        ubuzima bwawe, urukundo rwawe n'ibyiza ukomeje kutugezaho.
+        <br><br>
+        Ndaguteguriye urugendo ruto rwuzuyemo
+        ibibazo, ibyishimo n'igitangaza.
+        <br><br>
+        <span class="gradient-text">
+            Ese witeguye kwizihiza uyu munsi wawe?
+        </span>
+    </p>
+
+    <button class="primary-btn" onclick="startGame()">
+        TANGIRA IBIRORI ✨
+    </button>
+
+    <div class="footer">Byateguwe n'urukundo ❤️</div>
+</div>
+</section>
+
+
+<!-- QUESTION GAME -->
+
+<section class="screen hidden" id="gameScreen">
+<div class="card">
+
+    <div class="eyebrow">🎁 URUGENDO RWA PAPA</div>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span>Iterambere ry'umukino</span>
+            <span id="progressText">1 / 5</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question-icon" id="questionIcon"></div>
+
+    <h2 id="questionText" class="question-text"></h2>
+
+    <p id="questionHint" class="question-hint"></p>
+
+    <textarea class="answer-input" id="answerInput"
+        placeholder="Andika igisubizo cyawe hano..."></textarea>
+
+    <div class="error" id="errorMessage"></div>
+
+    <div class="btn-row">
+        <button class="secondary-btn" id="backButton"
+                onclick="previousQuestion()">← Subira inyuma</button>
+
+        <button class="primary-btn" id="nextButton"
+                onclick="nextQuestion()">KOMEZA →</button>
+    </div>
+
+</div>
+</section>
+
+
+<!-- WISH SCREEN -->
+
+<section class="screen hidden" id="wishScreen">
+<div class="card">
+
+    <div class="eyebrow">💜 IKIFUZO CYAWE</div>
+
+    <div class="icon-main">🌠</div>
+
+    <h1>NI IKI WIFUZA?</h1>
+
+    <p class="description">
+        Papa, tumaze kumenya bimwe mu bigushimisha.
+        Ariko noneho turashaka kumenya ikintu cy'ingenzi.
+        <br><br>
+        <span class="gradient-text">
+            Ni ikihe kintu kimwe wifuza kugeraho
+            muri uyu mwaka mushya w'ubuzima bwawe?
+        </span>
+    </p>
+
+    <textarea class="answer-input" id="wishInput"
+        placeholder="Andika ikifuzo cyawe hano, Papa..."></textarea>
+
+    <div class="error" id="wishError"></div>
+
+    <div class="status" id="submitStatus"></div>
+
+    <button class="primary-btn" id="submitButton"
+            onclick="submitBirthdayAnswers()">
+        OHEREZA IBISUBIZO & UTANGIZE IBIRORI 🎉
+    </button>
+
+</div>
+</section>
+
+
+<!-- FINAL CELEBRATION -->
+
+<section class="screen hidden" id="celebrationScreen">
+<div class="card">
+
+    <div class="eyebrow">✦ UYU NI UMUNSI WAWE ✦</div>
+
+    <div class="icon-main">🎊</div>
+
+    <h1 style="background:linear-gradient(90deg,#FDE68A,#F9A8D4,#C4B5FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+        HAPPY BIRTHDAY, DAD!
+    </h1>
+
+    <h2 style="color:#F9A8D4;">Isabukuru nziza Papa! ❤️</h2>
+
+    <p class="celebration-message">
+        Papa, uyu ni umunsi wo kugushima no kukubwira
+        ko uri umuntu w'agaciro gakomeye mu buzima bwacu.
+        <br><br>
+        Urakoze ku rukundo, ku nama, ku bwitange
+        no ku byo ukomeje kutwigisha.
+        <br><br>
+        Imana iguhe ubuzima bwiza, amahoro,
+        ibyishimo n'imigisha itagira ingano.
+        <br><br>
+        Turagukunda cyane Papa!
+    </p>
+
+    <div class="cake-scene">
+        <div class="candle-row">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="cake-body"></div>
+    </div>
+
+    <p id="candleNote" class="status">
+        🕯️ Kanda kuri cake uzime buji, Papa!
+    </p>
+
+    <button class="primary-btn" id="blowButton"
+            onclick="blowCandles()">ZIMYA BUJI 🕯️</button>
+
+    <div class="wish-display">
+        <strong>🌠 IKIFUZO CYAWE:</strong>
+        <p id="finalWish" style="margin-top:10px;"></p>
+    </div>
+
+    <div class="signature">
+        With all my love ❤️
+        <br>From your son, Belden.
+        <br>
+        <span style="font-size:12px;color:#8492B2;">
+            Designed & Developed by Belden Right Byiringiro
+        </span>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+MADE WITH <strong>LOVE ❤️</strong> · BRBinc. DIGITAL EXPERIENCE
+</footer>
+
+</div>
+
+
+<script>
+
+// =======================================
+// 1. EMAIL CONFIGURATION
+// =======================================
+
+const RECEIVER_EMAIL = "beldenbyiringiro116@gmail.com";
+
+const EMAIL_ENDPOINT =
+    "https://formsubmit.co/ajax/" + RECEIVER_EMAIL;
+
+
+// =======================================
+// 2. BACKGROUND PARTICLES
+// =======================================
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particle.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    particleContainer.appendChild(particle);
+}
+
+
+// =======================================
+// 3. QUESTIONS
+// =======================================
+
+const questions = [
+    {
+        icon: "🌟",
+        question: "Ni iki ukunda gukora cyane?",
+        hint: "Tubwire ibikorwa ukunda gukora mu buzima bwawe.",
+        placeholder: "Nkunda gukora..."
+    },
+    {
+        icon: "🧠",
+        question: "Mu magambo make, uri muntu ki?",
+        hint: "Wivuge mu buryo bugufi kandi bwiza.",
+        placeholder: "Ndi umuntu..."
+    },
+    {
+        icon: "🍽️",
+        question: "Ni ikihe kiryo ukunda kurusha ibindi?",
+        hint: "Tubwire ibiryo bikuryohera cyane.",
+        placeholder: "Nkunda kurya..."
+    },
+    {
+        icon: "👔",
+        question: "Ni iyihe myambarire ukunda?",
+        hint: "Tubwire uburyo ukunda kwambara.",
+        placeholder: "Nkunda kwambara..."
+    },
+    {
+        icon: "👨‍👩‍👧‍👦",
+        question: "Ni irihe jambo rimwe risobanura umuryango wawe?",
+        hint: "Hitamo ijambo rifite igisobanuro gikomeye kuri wowe.",
+        placeholder: "Ijambo ryanjye ni..."
+    }
+];
+
+let currentQuestion = 0;
+
+let answers = new Array(questions.length).fill("");
+
+let birthdayWish = "";
+
+
+// =======================================
+// 4. SCREEN NAVIGATION
+// =======================================
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function startGame() {
+
+    currentQuestion = 0;
+
+    renderQuestion();
+
+    showScreen("gameScreen");
+}
+
+
+// =======================================
+// 5. QUESTION RENDERING
+// =======================================
+
+function renderQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `IKIBAZO CYA 0${currentQuestion + 1}`;
+
+    document.getElementById("questionIcon").textContent = q.icon;
+
+    document.getElementById("questionText").textContent = q.question;
+
+    document.getElementById("questionHint").textContent = q.hint;
+
+    document.getElementById("answerInput").placeholder = q.placeholder;
+
+    document.getElementById("answerInput").value =
+        answers[currentQuestion];
+
+    document.getElementById("progressText").textContent =
+        `${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("progressFill").style.width =
+        `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+    document.getElementById("backButton").style.visibility =
+        currentQuestion === 0 ? "hidden" : "visible";
+
+    document.getElementById("nextButton").textContent =
+        currentQuestion === questions.length - 1
+        ? "RANGIZA IBIBAZO ✓"
+        : "KOMEZA →";
+
+    document.getElementById("errorMessage").textContent = "";
+}
+
+
+// =======================================
+// 6. ANSWER COLLECTION
+// =======================================
+
+function nextQuestion() {
+
+    const input = document.getElementById("answerInput");
+
+    const answer = input.value.trim();
+
+    if (!answer) {
+
+        document.getElementById("errorMessage").textContent =
+            "Nyamuneka banza wandike igisubizo cyawe.";
+
+        input.focus();
+
+        return;
+    }
+
+    answers[currentQuestion] = answer;
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        renderQuestion();
+
+    } else {
+
+        showScreen("wishScreen");
+
+    }
+}
+
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+
+        answers[currentQuestion] =
+            document.getElementById("answerInput").value.trim();
+
+        currentQuestion--;
+
+        renderQuestion();
+
+    }
+}
+
+
+// =======================================
+// 7. EMAIL SUBMISSION
+// =======================================
+
+async function submitBirthdayAnswers() {
+
+    const wishInput = document.getElementById("wishInput");
+
+    const wishError = document.getElementById("wishError");
+
+    const status = document.getElementById("submitStatus");
+
+    const button = document.getElementById("submitButton");
+
+    birthdayWish = wishInput.value.trim();
+
+    if (!birthdayWish) {
+
+        wishError.textContent =
+            "Papa, tubwire ikifuzo cyawe mbere y'ibirori!";
+
+        wishInput.focus();
+
+        return;
+    }
+
+    wishError.textContent = "";
+
+    button.disabled = true;
+
+    button.textContent = "IBISUBIZO BIRI KOHEREZWA...";
+
+    status.className = "status";
+
+    status.textContent =
+        "Tegereza gato, turimo kohereza ubutumwa bwawe. ❤️";
+
+    const formData = {
+
+        _subject: "🎂 Birthday Answers from Dad - BRBinc.",
+
+        _template: "table",
+
+        _captcha: "true",
+
+        recipient: RECEIVER_EMAIL,
+
+        message: "Dad's birthday experience answers",
+
+        question_1: questions[0].question,
+        answer_1: answers[0],
+
+        question_2: questions[1].question,
+        answer_2: answers[1],
+
+        question_3: questions[2].question,
+        answer_3: answers[2],
+
+        question_4: questions[3].question,
+        answer_4: answers[3],
+
+        question_5: questions[4].question,
+        answer_5: answers[4],
+
+        birthday_wish: birthdayWish,
+
+        submitted_at: new Date().toLocaleString()
+
+    };
+
+    try {
+
+        const response = await fetch(EMAIL_ENDPOINT, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+
+            body: JSON.stringify(formData)
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true") {
+            throw new Error(
+                result.message || "Email submission failed."
+            );
+        }
+
+        status.className = "status success";
+
+        status.textContent =
+            "Ibitekerezo byawe byoherejwe neza! Noneho ibirori biratangira. ❤️";
+
+        document.getElementById("finalWish").textContent =
+            birthdayWish;
+
+        button.textContent = "BYOHEREJWE NEZA ✓";
+
+        setTimeout(() => {
+
+            showScreen("celebrationScreen");
+
+            startConfetti();
+
+            playCelebrationMusic();
+
+        }, 1600);
+
+    } catch (error) {
+
+        console.error("Email error:", error);
+
+        status.className = "status failure";
+
+        status.textContent =
+            "Ntibyashobotse kohereza ibisubizo. Reba internet yawe cyangwa wongere ugerageze. Ibisubizo byawe biracyahari.";
+
+        button.disabled = false;
+
+        button.textContent = "ONGERA UROHEREZE ↻";
+
+    }
+
+}
+
+
+// =======================================
+// 8. CANDLE INTERACTION
+// =======================================
+
+let candlesBlown = false;
+
+function blowCandles() {
+
+    if (candlesBlown) return;
+
+    candlesBlown = true;
+
+    document.querySelectorAll(".flame").forEach((flame, index) => {
+
+        setTimeout(() => {
+            flame.classList.add("blown");
+        }, index * 180);
+
+    });
+
+    document.getElementById("blowButton").textContent =
+        "URAKOZE PAPA! ❤️";
+
+    document.getElementById("candleNote").textContent =
+        "🎉 Imana isubize ibyifuzo byawe byose!";
+
+    startConfetti();
+
+}
+
+
+// =======================================
+// 9. CONFETTI
+// =======================================
+
+const canvas = document.getElementById("confettiCanvas");
+
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+
+let animationRunning = false;
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+function createConfetti() {
+
+    const colors = [
+        "#A78BFA",
+        "#60A5FA",
+        "#F9A8D4",
+        "#FDE68A",
+        "#34D399",
+        "#F472B6"
+    ];
+
+    for (let i = 0; i < 170; i++) {
+
+        pieces.push({
+
+            x: Math.random() * window.innerWidth,
+
+            y: -Math.random() * window.innerHeight,
+
+            size: Math.random() * 8 + 3,
+
+            speed: Math.random() * 4 + 2,
+
+            rotation: Math.random() * 360,
+
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ],
+
+            sway: Math.random() * 2 - 1
+
+        });
+
+    }
+
+}
+
+
+function drawConfetti() {
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    pieces.forEach((piece, index) => {
+
+        piece.y += piece.speed;
+
+        piece.x += piece.sway;
+
+        piece.rotation += 4;
+
+        ctx.save();
+
+        ctx.translate(piece.x, piece.y);
+
+        ctx.rotate(piece.rotation * Math.PI / 180);
+
+        ctx.fillStyle = piece.color;
+
+        ctx.fillRect(
+            -piece.size / 2,
+            -piece.size / 2,
+            piece.size,
+            piece.size * 1.6
+        );
+
+        ctx.restore();
+
+        if (piece.y > window.innerHeight + 20) {
+            pieces.splice(index, 1);
+        }
+
+    });
+
+    if (pieces.length > 0) {
+
+        requestAnimationFrame(drawConfetti);
+
+    } else {
+
+        animationRunning = false;
+
+    }
+
+}
+
+
+function startConfetti() {
+
+    createConfetti();
+
+    if (!animationRunning) {
+
+        animationRunning = true;
+
+        drawConfetti();
+
+    }
+
+}
+
+
+// =======================================
+// 10. CELEBRATION MUSIC
+// =======================================
+
+let audioContext = null;
+
+let musicPlaying = false;
+
+let musicTimer = null;
+
+let melodyIndex = 0;
+
+const melody = [
+    392, 392, 440, 392, 523, 494,
+    392, 392, 440, 392, 587, 523,
+    392, 392, 784, 659, 523, 494, 440,
+    698, 698, 659, 523, 587, 523
+];
+
+
+function playNote(frequency, duration = 0.3) {
+
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.12,
+        audioContext.currentTime + 0.04
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+
+    oscillator.stop(audioContext.currentTime + duration + 0.05);
+
+}
+
+
+function playCelebrationMusic() {
+
+    if (musicPlaying) return;
+
+    const AudioEngine =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioEngine) return;
+
+    audioContext ??= new AudioEngine();
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    musicPlaying = true;
+
+    melodyIndex = 0;
+
+    document.getElementById("musicButton").textContent =
+        "♫ Umuziki: ON";
+
+    musicTimer = setInterval(() => {
+
+        playNote(melody[melodyIndex], 0.35);
+
+        melodyIndex = (melodyIndex + 1) % melody.length;
+
+    }, 420);
+
+}
+
+
+function stopMusic() {
+
+    if (musicTimer) {
+
+        clearInterval(musicTimer);
+
+        musicTimer = null;
+
+    }
+
+    musicPlaying = false;
+
+    document.getElementById("musicButton").textContent =
+        "♫ Umuziki: OFF";
+
+}
+
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        stopMusic();
+
+    } else {
+
+        playCelebrationMusic();
+
+    }
+
+}
+
+
+// =======================================
+// 11. APPLICATION INITIALIZATION
+// =======================================
+
+console.log(
+    "🎂 Umunsi w'Umugisha | BRBinc. | Created by Belden"
+);
+
+</script>
+
+</body>
+</html>
